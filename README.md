@@ -1,107 +1,90 @@
 # realLaw AI for Claude
 
-Research published UAE legislation and legal updates with [realLaw AI](https://reallaw.ai). This plugin combines the UAE Legislation Research skill with a connection to the realLaw AI MCP server. It helps Claude find relevant documents, read their text, and provide answers with links to the retrieved sources.
+The official [realLaw AI](https://reallaw.ai) plugin for Claude. realLaw AI is a research platform for published UAE legislation, legal news, and legislation digests. This plugin brings it into Claude: ask a legal question in your own language, and Claude finds the relevant laws in realLaw AI, reads them in full, and answers with links to the source documents.
+
+The plugin includes the UAE Legislation Research skill and a connection to the realLaw AI server. All you need is a realLaw AI account on any plan.
+
+## Installation
+
+### Claude Code
+
+Install the plugin with one command (Claude Code 2.1.275 or later):
+
+```sh
+claude plugin install reallaw-ai --marketplace reallawuae/reallaw-ai-claude-plugin
+```
+
+Inside a Claude Code session, the same works as `/plugin install reallaw-ai --marketplace reallawuae/reallaw-ai-claude-plugin`.
+
+Then connect your account: run `/mcp`, select `reallaw-ai`, and choose **Authenticate**. Your browser opens the realLaw AI sign-in page; sign in and approve access.
+
+### Claude apps
+
+1. Create a ZIP of the plugin files with `.claude-plugin/plugin.json` at the archive root. Include `.mcp.json`, `skills/`, this README, and the license.
+2. In Claude, open **Customize > Plugins > Add > Upload plugin** and select the ZIP.
+3. Open the plugin's **Connectors** tab, choose **Connect**, then sign in to realLaw AI and approve access.
+
+Your organization may require an owner to enable the connector first.
 
 ## What you can do
 
 - Find a law by its title, number, year, or citation.
-- Search a legal topic and narrow results by jurisdiction, authority, document type, status, field of law, and release date.
-- Retrieve documents and summarize or compare their content with citations.
-- Review legislation news and digests for a chosen period.
-- Check whether your linked realLaw AI account currently has access.
+- Research a legal topic and narrow results by jurisdiction, authority, document type, status, field of law, and release date.
+- Get summaries, explanations, and comparisons of laws, with a link to every source document.
+- Follow legislation news and digests for any period.
+- Check your account's access, how much of the monthly document limit is left (in percent), and when it resets.
 
-The research workflow searches the English corpus and can explain retrieved evidence in your language. It reads each selected document completely before making claims about its content. Short search snippets identify candidates; they are not treated as complete evidence.
+## Example requests
 
-## Requirements
-
-- A Claude environment that supports plugins and remote MCP connections.
-- A realLaw AI account connected through OAuth.
-- An eligible active Professional or Team subscription for legislation searches and document retrieval. Checking account access requires sign-in but does not require a paid subscription.
-
-Installing the plugin does not create a realLaw AI account or grant access to paid features. Sign in to the account you intend to use; changing your website login does not change an existing OAuth connection.
-
-## Try the plugin
-
-The initial Claude release is in preparation. Live OAuth sign-in and research workflows in Claude have not yet been verified. The configuration points to the existing realLaw AI server; installation alone does not establish a working connection.
-
-### Claude Code
-
-From a local checkout of this repository, start a session with:
-
-```sh
-claude --plugin-dir .
-```
-
-Use `/mcp` to inspect the `reallaw-ai` connection and authenticate. Invoke the skill explicitly with:
-
-```text
-/reallaw-ai:uae-legislation-research
-```
-
-You can also ask a relevant research question in normal language. The skill is available for Claude to select when it matches your request.
-
-### Claude chat and Cowork
-
-For a private preview, ZIP the plugin files with `.claude-plugin/plugin.json` at the archive root. Include `.mcp.json`, `skills/`, README, and the license; omit `.git/` and local credentials. In Claude, use **Customize > Plugins > Add > Upload plugin**, then connect realLaw AI from the plugin's **Connectors** tab. Your organization may require an owner to enable the connector first.
-
-These loading methods follow [Anthropic's plugin guide](https://claude.com/docs/plugins/build).
-
-### Example requests
-
-- “Use realLaw AI to find Federal Decree-Law No. 47 of 2022 and summarize the edition available in the corpus.”
-- “Find in-force federal UAE laws governing private-sector employment termination and summarize up to two relevant laws.”
+- “Use realLaw AI to find Federal Decree-Law No. 47 of 2022 and summarize its key provisions.”
+- “Find in-force federal UAE laws on private-sector employment termination and summarize up to two of them.”
 - “Show recent UAE legislation digests and corporate tax updates for the last 14 days.”
-- “Check whether my linked realLaw AI account currently has access.”
+- “Check my realLaw AI access and how much of my monthly document limit is left.”
+
+In Claude Code, you can also invoke the skill directly with `/reallaw-ai:uae-legislation-research`.
+
+## How it works
+
+Claude searches the realLaw AI corpus, selects the documents that match your request, and reads each of them completely before describing its content. Search snippets are used only to find candidates, never as evidence. The corpus is in English; Claude explains the findings in the language you write in, keeps official titles and numbers as published, and cites the realLaw AI link for each conclusion.
+
+If a document cannot be read completely, Claude says so instead of summarizing partial text.
+
+## Account and plans
+
+The plugin works with a realLaw AI account on any plan, connected through OAuth. Search, filters, reference lookups, and news digest listings are always available. Reading full documents is unlimited on some plans and limited to a monthly number of documents on others; reading the same document again in the same period, or continuing a long document, does not count again.
+
+Ask Claude to check your access at any time to see how much of the monthly limit is left and when it resets. Installing the plugin does not create an account or change your plan.
 
 ## Tools
 
 | Tool | Purpose |
 | --- | --- |
-| `get_access_status` | Check current access for the linked account |
+| `get_access_status` | Check access, the share of the monthly document limit left, and the reset date |
 | `search_legislation_keywords` | Find English legal phrases used in the corpus |
 | `list_legislation_filters` | Resolve supported filter keys |
 | `search_legislation` | Search documents by topic and filters |
-| `find_law_document_by_reference` | Resolve a title, number, year, or citation |
-| `get_law_document` | Retrieve document text in bounded fragments |
+| `find_law_document_by_reference` | Find a document by title, number, year, or citation |
+| `get_law_document` | Read document text; on limited plans each new document counts toward the monthly limit |
 | `get_legislation_news_digests` | Find legal updates and recent digests |
 
-## Scope and limitations
+The tools retrieve realLaw AI content and your account's access status. They do not amend or publish legislation, change subscriptions, or make payments.
 
-Results reflect the documents available in the realLaw AI corpus. The plugin does not independently certify a document's legal status or invent missing publication details. It preserves the source links returned by the server.
+## Privacy
 
-The tools do not amend or publish legislation, change subscriptions, or execute payments. Requests solely about other countries' legislation are outside this plugin's scope. If a document cannot be retrieved completely, the research workflow reports that limitation instead of presenting a summary based on partial text.
+The plugin connects to `https://api.reallaw.ai/mcp`. Claude sends only the arguments a tool needs, such as search phrases, document references, filters, and dates; the plugin does not request your conversation history. realLaw AI keeps operational logs of tool calls and, on plans with a monthly limit, records which documents your account reads. Avoid including confidential or personal information that the research does not need.
 
-## Privacy and connection
+The repository contains only instructions and connection settings: no local server, scripts, or credentials. Sign-in happens on the realLaw AI website; never paste passwords or access tokens into a conversation.
 
-The plugin connects to `https://api.reallaw.ai/mcp`. Claude sends the tool arguments needed for a request, such as search phrases, document references, filters, dates, and pagination information. realLaw AI authenticates the linked account, checks access, and returns the requested document content or metadata.
+See the [realLaw AI Privacy Policy](https://reallaw.ai/privacy-policy) for data handling and retention. Claude's processing is governed by Anthropic's policies.
 
-Tool invocations generate internal operational logs, including relevant request parameters and technical diagnostics. The integration does not intentionally request or reconstruct your complete conversation history. Avoid including confidential or personal information that is unnecessary for the research request.
+## Support
 
-See the [realLaw AI Privacy Policy](https://reallaw.ai/privacy-policy) for data handling, retention, and privacy contacts. Claude's processing is also governed by Anthropic's policies. Disabling the connection does not automatically delete information already retained by either service.
+- **Sign-in or tools unavailable:** check the `reallaw-ai` connection in `/mcp` or in the plugin's Connectors tab, and reconnect if needed.
+- **Wrong account connected:** disconnect and reconnect with the intended realLaw AI account. Changing your website login does not change an existing connection.
+- **Document limit reached:** search and digest listings keep working; full documents are available again on the reset date shown by the access check.
 
-This repository contains Markdown instructions and JSON connection settings. It includes no local MCP server, installation scripts, hooks, or bundled credentials. OAuth authentication happens through the service; do not paste passwords, access tokens, or client secrets into a conversation or the repository.
-
-## Troubleshooting and support
-
-- **Tools unavailable or sign-in fails:** inspect the connection in `/mcp` or the plugin's Connectors tab. If authentication cannot complete, contact support; the preview still needs live Claude verification.
-- **Access denied:** confirm the connected realLaw AI account and its subscription. After an account or plan change, ask Claude to check access again.
-- **Unexpected account:** disconnect and reconnect with the intended account.
-- **Incomplete document:** narrow the request or retry retrieval. A partial fragment is not a verified summary of the complete document.
-
-For account, connection, and privacy assistance: [support@reallaw.ai](mailto:support@reallaw.ai).
+For account and connection help, contact [support@reallaw.ai](mailto:support@reallaw.ai).
 
 ## License
 
-The plugin files in this repository are available under the [MIT License](LICENSE), including the research skill and connection configuration.
-
-This license applies to this repository's files. It does not license the separately hosted realLaw AI backend or documents returned by the service, grant access to an account, or waive subscription requirements. Use of the service and its content remains subject to the applicable realLaw AI terms and access permissions.
-
-## Package validation
-
-From the repository root:
-
-```sh
-claude plugin validate . --strict
-```
-
-This checks the package locally. Anthropic's developer portal runs additional directory checks, and live sign-in and tool use need separate verification. See the [plugin submission checklist](https://claude.com/docs/plugins/pre-submission-checklist).
+The files in this repository are available under the [MIT License](LICENSE). The license does not cover the realLaw AI service or the documents it returns, grant account access, or change plan limits; use of the service is subject to the realLaw AI terms.

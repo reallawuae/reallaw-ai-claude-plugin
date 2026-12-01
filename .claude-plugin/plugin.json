@@ -1,7 +1,7 @@
 {
   "name": "reallaw-ai",
   "displayName": "realLaw AI",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "license": "MIT",
   "icon": "./assets/icon.png",
   "description": "Research published UAE legislation and legal updates with realLaw AI, using source documents and citations.",
