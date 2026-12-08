@@ -28,7 +28,7 @@ If an onshore forum is unclear, begin with Dubai and federal sources and state t
    - Use its official form or collections if the browser can operate them. If the browser or form is unavailable, run web search immediately when available. Restrict each query to that court's domain using the guide's `site:` examples and the tool's domain filter if available.
    - Search by issue or public citation, in Arabic for onshore courts and English for DIFC and ADGM. If an issue has no usable results, try another legal term or an official collection for that issue. Omit confidential and identifying details. Never use unrestricted searches, blogs, news, commentary, mirrors or third-party databases, even for case numbers.
 2. Open only official court or ministry publications, including direct HTML or PDF results. Check the destination domain. Read the complete reasons and final order in the source text before reporting facts, amounts, outcomes or holdings. Legible extracted text is sufficient. Match the court, number and date. Distinguish submissions from findings and the lower court's order from the appeal outcome. Snippets, listings, headnotes and tool-generated summaries are leads only.
-3. An index or viewer error alone applies only to that attempt. Look for independently accessible publications on the permitted site. Report the actual queries or filters used and outcomes for each issue and court. Distinguish no matching text, an access error (give URL and error), and a search the tools could not perform. Label user-provided judgments as such until verified against the official publication.
+3. An index or viewer error alone applies only to that attempt. Look for independently accessible publications on the permitted site. Distinguish a completed search with no matching judgments, a document you could not access, and a search you could not run. Label user-provided judgments as such until verified against the official publication.
 4. Respect site terms, robots restrictions and access controls. Stop at a CAPTCHA or access denial. Never inject third-party scripts or switch tools to bypass a restriction or terms prompt. Honor site-wide restrictions across all tools. If Dubai Courts asks for acceptance of terms, ask whether the user will accept personally or explicitly authorizes acceptance for this session. Run searches and open judgments sequentially. Stop once the question is answered, with at most roughly 20–40 decisions for broad requests. Avoid bulk downloads, crawling or building a corpus.
 5. Before downloading a file through a browser, give its title and source and obtain consent for that file. A file already supplied by the user can be read directly. Quote sparingly and omit private individuals' names unless material. For dataset or commercial reproduction requests, direct the user to the publisher's licensing or permission process.
 
@@ -44,9 +44,13 @@ If the tools are absent, access is limited or the text is incomplete, continue w
 
 ## Report the findings
 
-Lead with the findings supported by complete judgments. Identify relevant sources left unsearched and aspects of the question still unanswered. Count only complete judgments read on the listed sites as officially verified. State explicitly if that count is zero. For each verified case, in order of relevance, include:
+Lead with the findings supported by complete judgments. Briefly explain in plain language any gap that affects the answer, such as a relevant court you could not search or an issue still unanswered. Count only complete judgments read on the listed sites as officially verified. If none were verified, say so.
 
-- Court and level, date, case number or neutral citation, and the official judgment link. If the portal has no stable judgment URL, link to the official index and give the exact lookup details. Identify any translation used.
+For a sources-only request, list the official links with their case identifiers. If a judgment has no stable URL, link to the official index with the public identifiers needed to locate it. Include search queries, filters, tool names, raw errors or a search log only when the user explicitly requests those details.
+
+For a substantive answer, include the following for each verified case in order of relevance:
+
+- Court and level, date, case number or neutral citation, and the official judgment link or index reference. Identify any translation used.
 - The material facts, the court's reasoning and the outcome, with paragraph or page references where available.
 - How the facts support or distinguish the user's position, any contrary authority, and which facts or evidence would affect the comparison.
 
