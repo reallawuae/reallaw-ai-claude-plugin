@@ -1,6 +1,6 @@
 ---
 name: dubai-courts-case-law
-description: Use when the user asks for UAE case law, a judgment by case number, or how Dubai Courts, the UAE Federal Supreme Court, DIFC Courts, or ADGM Courts have decided a particular legal issue.
+description: Find UAE judgments by topic or case number exclusively on the official Dubai Courts, UAE Ministry of Justice (Federal Supreme Court), DIFC Courts and ADGM Courts websites. Use for questions about how these courts decided a legal issue.
 ---
 
 # UAE Case Law Research
@@ -11,27 +11,28 @@ Find judgments that address the user's question and explain how the court reache
 
 Start with the legal issue and the facts that could change the answer, such as the forum clause, the relevant dates or the stage of the proceedings. For a complex dispute, separate the substantive issue from questions such as limitation, jurisdiction, the effect of an earlier judgment or a counterclaim. For a request about one named case, go straight to its citation.
 
-Use the [court search guide](references/court-search.md) for the official indexes, Arabic search terms, filters and ways to read the decisions.
+Search for judgments **only on the official sites below**, including the initial search for case numbers. Use the [court search guide](references/court-search.md) for the relevant court's forms, search terms and filters.
 
 | Forum | Where to start |
 | --- | --- |
-| Onshore Dubai | Dubai Courts. Distinguish first instance, appeal and cassation. |
-| Federal | UAE Ministry of Justice, including Federal Supreme Court decisions and Technical Office collections. Check the issuing body when a decision concerns the unification of judicial principles. |
-| DIFC or ADGM | Search the relevant court when the request, contract or proceedings identify that forum. Distinguish first instance from appeal. |
+| Onshore Dubai | [Dubai Courts judgment search](https://www.dc.gov.ae/PublicServices/LatestVerdicts.aspx?lang=en). Distinguish first instance, appeal and cassation. |
+| Federal | UAE Ministry of Justice: [Federal Supreme Court decisions](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/latest-court-interpretations.aspx) and [Technical Office collections](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/court-technical-office-publications.aspx). Check the issuing body when a decision concerns the unification of judicial principles. |
+| DIFC | [DIFC Courts Judgments and Orders](https://www.difccourts.ae/rules-and-decisions/judgements-orders/), when the request, contract or proceedings identify this forum. |
+| ADGM | [ADGM Courts Judgments](https://www.adgm.com/adgm-courts/judgments), when the request, contract or proceedings identify this forum. |
 
 If an onshore forum is unclear, begin with Dubai and federal sources and state the scope of the search. The local Abu Dhabi and Ras Al Khaimah courts, jurisdictional conflicts tribunal, Rental Disputes Centre and lower federal courts are outside this skill's coverage. If the question turns on one of them, explain the gap. Give the court, level and jurisdiction for each authority. Verify any claim that its holding binds another court.
 
 ## Find and read the judgments
 
-1. Use available web search, browser, page-reading or PDF tools. Search in Arabic for onshore cases and English for DIFC and ADGM. Use general legal terms and public citations. Keep confidential facts and identifying details from the user's matter out of external queries. If browsing is unavailable, work from judgments the user attaches or pastes.
-2. Use court indexes, case updates, news and commentary to locate case numbers. Open the judgment from the court or read a user-supplied copy. Check the court, date, case number, parties' roles, relevant facts, issue, reasoning and order. Distinguish a party's submission from a finding and a first-instance order from its disposition on appeal.
-3. Read the complete judgment before attributing a holding or applying it to the user's facts. A search snippet, headnote, automatic summary or partial PDF is a lead. List its citation and reading status separately. If full text is inaccessible, link to the item if available and ask for a copy. If no relevant decision can be verified, identify what was searched and where coverage ran out.
+1. Start at the relevant official index above. Use its search form, filters or collections. If using a web search tool, restrict each query to the relevant official site and open only results hosted by that court or ministry. Never run an unrestricted search or use blogs, news, commentary, mirrors or third-party databases, even to discover case numbers. Search in Arabic for onshore cases and English for DIFC and ADGM. Keep confidential facts and identifying details out of external queries.
+2. Open the matching official judgment page or the court-hosted PDF linked from the official entry. Read the complete reasons and order before reporting the facts, amounts, outcome or holding. Match the court, case number and date. Distinguish a party's submission from a finding and a first-instance order from its disposition on appeal. A result snippet, listing or headnote can establish a lead only.
+3. If the search yields no matching official text, report what the actual tool calls established and stop that search without switching to other sites. Distinguish a completed search with no matches, an observed access error (give the URL and error), and a search that could not be performed with the available tools. A failed search for one court does not establish the status of the other relevant courts. If the user supplies a judgment, you may analyze it separately and label it as user-provided until verified against the official publication.
 4. Keep the search targeted. Open decisions sequentially and stop once the question can be answered. Even for a broad session, keep the working set to at most a few dozen decisions (roughly 20–40). Avoid bulk downloads, crawling or building a corpus. Respect site terms, robots restrictions and access controls. If a CAPTCHA or access block appears, stop at that source. If Dubai Courts asks for acceptance of terms, ask whether the user wants to accept personally or explicitly authorizes acceptance for this session.
 5. Before downloading a file through a browser, give its title and source and obtain consent for that file. A file already supplied by the user can be read directly. Quote sparingly and omit private individuals' names unless material. For dataset or commercial reproduction requests, direct the user to the publisher's licensing or permission process.
 
 ## Verify cited legislation when tools are available
 
-Researching judgments requires no realLaw account. When a statutory provision matters to the answer and realLaw legislation tools are available, use them for this part:
+Researching judgments requires no realLaw account. A realLaw lookup verifies legislation only. Establish the court's holding from the judgment itself. When a statutory provision matters to the answer and realLaw legislation tools are available, use them for this part:
 
 1. Call `find_law_document_by_reference` with the published law title or number and year. Check the identity of the returned document or candidates. Resolve ambiguity before citing a provision.
 2. Call `get_law_document` with the selected `documentRef` and `maxCharacters=50000`. Omit `language` and the initial `cursor`. While `hasMore=true`, pass the returned `nextCursor` unchanged as `cursor` with the same document and country. On `invalid_cursor`, restart that document without a cursor.
@@ -41,9 +42,9 @@ If the tools are absent, access is limited or the text is incomplete, continue w
 
 ## Report the findings
 
-Lead with the answer supported by the decisions. Give the search scope and the number of judgments read in full. For each relevant case, in order of relevance, include:
+Lead with the findings supported by complete judgments. Identify each relevant official source searched, the query or filters used, and the result. Identify any relevant source left unsearched. Count only complete texts read on the listed sites as officially verified. If that count is zero, say so explicitly. For each verified case, in order of relevance, include:
 
-- Court and level, date, case number or neutral citation, and a direct judgment link if available. Identify any translation or user-supplied copy used.
+- Court and level, date, case number or neutral citation, and the official judgment link. If the portal has no stable judgment URL, link to the official index and give the exact lookup details. Identify any translation used.
 - The material facts, the court's reasoning and the outcome, with paragraph or page references where available.
 - How the facts support or distinguish the user's position, any contrary authority, and which facts or evidence would affect the comparison.
 

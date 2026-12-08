@@ -11,7 +11,7 @@
     {
       "name": "reallaw-ai",
       "source": "./",
-      "description": "Research legislation and legal updates with realLaw AI and find UAE case law in published court judgments. Get findings in your language with links to the sources."
+      "description": "Research legislation and legal updates with realLaw AI. Search for UAE judgments only on the supported official court and Ministry of Justice websites. Get findings in your language with source links."
     }
   ]
 }

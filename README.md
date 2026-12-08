@@ -2,7 +2,7 @@
 
 The official [realLaw AI](https://reallaw.ai) plugin for Claude. realLaw AI is a research platform for published UAE legislation, legal news, and legislation digests. This plugin brings it into Claude: ask a legal question in your own language, and Claude finds the relevant laws in realLaw AI, reads them in full, and answers with links to the source documents.
 
-The plugin includes two skills. Legislation Research uses a connected realLaw AI account on any plan. UAE Case Law Research finds judgments from Dubai Courts, the UAE Federal Supreme Court, DIFC Courts and ADGM Courts using available web tools or decisions you provide. It can use the realLaw connection to check a law cited in a judgment. Both skills answer in your language.
+The plugin includes two skills. Legislation Research uses a connected realLaw AI account on any plan. UAE Case Law Research searches only the official Dubai Courts, UAE Ministry of Justice (Federal Supreme Court), DIFC Courts and ADGM Courts websites. It can also analyze a judgment you provide and use the realLaw connection to check a law cited in a judgment. Both skills answer in your language.
 
 ## Install in Claude Code
 
