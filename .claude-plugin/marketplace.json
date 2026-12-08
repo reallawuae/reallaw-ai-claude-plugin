@@ -5,13 +5,13 @@
     "email": "support@reallaw.ai"
   },
   "metadata": {
-    "description": "Official realLaw AI plugin for Claude: research published UAE legislation, legal news, and digests."
+    "description": "Official realLaw AI plugin for researching legislation, legal updates and UAE court judgments."
   },
   "plugins": [
     {
       "name": "reallaw-ai",
       "source": "./",
-      "description": "Research published UAE legislation and legal updates with realLaw AI, using source documents and citations."
+      "description": "Research legislation and legal updates with realLaw AI and find UAE case law in published court judgments. Get findings in your language with links to the sources."
     }
   ]
 }

@@ -2,11 +2,9 @@
 
 The official [realLaw AI](https://reallaw.ai) plugin for Claude. realLaw AI is a research platform for published UAE legislation, legal news, and legislation digests. This plugin brings it into Claude: ask a legal question in your own language, and Claude finds the relevant laws in realLaw AI, reads them in full, and answers with links to the source documents.
 
-The plugin includes the UAE Legislation Research skill and a connection to the realLaw AI server. All you need is a realLaw AI account on any plan.
+The plugin includes two skills. Legislation Research uses a connected realLaw AI account on any plan. UAE Case Law Research finds judgments from Dubai Courts, the UAE Federal Supreme Court, DIFC Courts and ADGM Courts using available web tools or decisions you provide. It can use the realLaw connection to check a law cited in a judgment. Both skills answer in your language.
 
-## Installation
-
-### Claude Code
+## Install in Claude Code
 
 Install the plugin with one command (Claude Code 2.1.275 or later):
 
@@ -15,16 +13,6 @@ claude plugin install reallaw-ai --marketplace reallawuae/reallaw-ai-claude-plug
 ```
 
 Inside a Claude Code session, the same works as `/plugin install reallaw-ai --marketplace reallawuae/reallaw-ai-claude-plugin`.
-
-Then connect your account: run `/mcp`, select `reallaw-ai`, and choose **Authenticate**. Your browser opens the realLaw AI sign-in page; sign in and approve access.
-
-### Claude apps
-
-1. Create a ZIP of the plugin files with `.claude-plugin/plugin.json` at the archive root. Include `.mcp.json`, `skills/`, this README, and the license.
-2. In Claude, open **Customize > Plugins > Add > Upload plugin** and select the ZIP.
-3. Open the plugin's **Connectors** tab, choose **Connect**, then sign in to realLaw AI and approve access.
-
-Your organization may require an owner to enable the connector first.
 
 ## What you can do
 
@@ -40,16 +28,19 @@ Your organization may require an owner to enable the connector first.
 - “Find in-force federal UAE laws on private-sector employment termination and summarize up to two of them.”
 - “Show recent UAE legislation digests and corporate tax updates for the last 14 days.”
 - “Check my realLaw AI access and how much of my monthly document limit is left.”
+- “Find DIFC Court judgments about non-compete clauses and explain which facts mattered to the court.”
 
-In Claude Code, you can also invoke the skill directly with `/reallaw-ai:uae-legislation-research`.
+In Claude Code, invoke either skill directly with `/reallaw-ai:uae-legislation-research` or `/reallaw-ai:dubai-courts-case-law`.
 
 ## How it works
 
-Claude searches the realLaw AI corpus, selects the documents that match your request, and reads each of them completely before describing its content. Search snippets are used only to find candidates, never as evidence. The corpus is in English; Claude explains the findings in the language you write in, keeps official titles and numbers as published, and cites the realLaw AI link for each conclusion.
+For legislation, Claude searches the realLaw AI corpus, reads matching documents in full and cites their realLaw links. For case law, Claude searches the relevant courts, identifies the court level and case number, and explains the reasoning in the judgments it can read in full. If a court document is inaccessible, you can supply a copy.
 
 If a document cannot be read completely, Claude says so instead of summarizing partial text.
 
 ## Account and plans
+
+To connect your realLaw AI account for legislation research, use the plugin's **Connectors** tab in Claude apps or select `reallaw-ai` under `/mcp` in Claude Code. Your organization may require an owner to enable the connector first.
 
 The plugin works with a realLaw AI account on any plan, connected through OAuth. Search, filters, reference lookups, and news digest listings are always available. Reading full documents is unlimited on some plans and limited to a monthly number of documents on others; reading the same document again in the same period, or continuing a long document, does not count again.
 
@@ -70,6 +61,10 @@ Ask Claude to check your access at any time to see how much of the monthly limit
 The tools retrieve realLaw AI content and your account's access status. They do not amend or publish legislation, change subscriptions, or make payments.
 
 ## Privacy
+
+Case law searches use public citations and legal terms with the available search provider and court websites. The skill asks for permission before accepting a court's terms on your behalf or downloading a judgment through the browser.
+
+Claude reads the judgment using the web or document-reading tools available in your session. If a cited law needs verification and the realLaw AI connector is available, Claude sends the law citation to realLaw AI and uses the returned document reference to retrieve the statutory text. The judgment file stays outside that MCP exchange.
 
 The plugin connects to `https://api.reallaw.ai/mcp`. Claude sends only the arguments a tool needs, such as search phrases, document references, filters, and dates; the plugin does not request your conversation history. realLaw AI keeps operational logs of tool calls and, on plans with a monthly limit, records which documents your account reads. Avoid including confidential or personal information that the research does not need.
 
