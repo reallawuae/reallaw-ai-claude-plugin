@@ -2,7 +2,7 @@
 
 ## Dubai Courts
 
-Use the [published judgments search](https://www.dc.gov.ae/PublicServices/LatestVerdicts.aspx?lang=en) for onshore Dubai. For a known case, search by number, year and type. For a topic, try the relevant type and subject filters. A web query for case numbers must be confined to `site:dc.gov.ae`. For example, search `site:dc.gov.ae طعن عقاري تأخر تسليم العقار` for real estate appeals concerning delayed delivery. Other useful terms include `شرط عدم المنافسة` (non-compete), `حجية الحكم الجزائي` (effect of a criminal judgment) and `عدم سماع الدعوى` (time bar).
+In the [published judgments search](https://www.dc.gov.ae/PublicServices/LatestVerdicts.aspx?lang=en), look up a known case by number, year and type. For a topic, try the type and subject filters. With web search, use `site:dc.gov.ae` for both topics and citations. For example, search `site:dc.gov.ae طعن عقاري تأخر تسليم العقار` for real estate appeals concerning delayed delivery. Other useful terms include `شرط عدم المنافسة` (non-compete), `حجية الحكم الجزائي` (effect of a criminal judgment) and `عدم سماع الدعوى` (time bar).
 
 1. In the public form, select the court level, case type, subtype and year, then enter the serial number. Wait for the dependent subtype choices to refresh after selecting the type. The form displays identifiers in subtype / year / serial order. For example, `455 / 2021 / 32` identifies labour cassation appeal 32 of 2021.
 2. Activate the visible **بحث** (Search) button and wait for the results. Check the result count or first row against the requested filters. If the list appears unchanged, check for a terms dialog. **شروط الخدمة** means terms of service and **أوافق** means “I agree”. Obtain the user's choice before accepting in a new session.
@@ -25,18 +25,18 @@ Publication and tagging are selective. The index has historically excluded inher
 
 ## UAE Federal Supreme Court
 
-Start with the Ministry of Justice's [latest decisions](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/latest-court-interpretations.aspx) and [Technical Office publications](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/court-technical-office-publications.aspx). The annual collections can help locate older decisions on a topic.
+The Ministry of Justice publishes [latest decisions](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/latest-court-interpretations.aspx) and [Technical Office collections](https://www.moj.gov.ae/ar/about-moj/union-supreme-court/e-services/court-technical-office-publications.aspx). The annual collections can help locate older decisions on a topic.
 
 - In the ministry index, search by number, year and chamber. For a topic, use the Technical Office collections or a query confined to `site:moj.gov.ae`, such as `site:moj.gov.ae "الطعن رقم" تأخر التسليم`. Decisions may be listed by month under a PDF filename containing the appeal number, year and chamber. On the ministry page, use the chamber and year filters, activate **بحث** and check the changed list.
 - Chamber labels include `التجارية` (commercial, 456), `المدنية` (civil, 460), `الإدارية` (administrative, 454) and `الجزائية` (criminal, 458). Distinguish `الهيئة العامة للمحكمة` (General Assembly, 483) from `هيئة توحيد المبادئ` (unification of judicial principles, 542). Confirm the label in the current form.
 - An English HTML version may be discoverable at `elaws.moj.gov.ae`. Check whether it contains the complete reasons and order. Identify it as a translation and qualify its status unless the publisher confirms it. Where wording is decisive, consult the Arabic text.
-- Respect the Ministry's copyright and use notices. If access is rejected or the PDF cannot be read in the available client, give the user the public reference and ask for the decision. A digest in a collection may establish a citation without establishing the full holding.
+- Respect the Ministry's copyright and use notices. If the judgment itself is blocked, stop at that source. If no accessible official publication provides the complete reasons and order, give the public reference and ask for the decision. A digest in a collection may establish a citation without establishing the full holding.
 
 ## DIFC Courts
 
 Use [Judgments and Orders](https://www.difccourts.ae/rules-and-decisions/judgements-orders/). Start with one distinctive English term such as “charterparty”, then try synonyms separately. Narrow by court type, division, decision type or year. For a known case, search its neutral citation or title with `site:difccourts.ae`.
 
-Check the citation, date, case title and the linked judgment. The court may publish an HTML judgment or a PDF. A summary published by the court may help identify the decision. If the official PDF is inaccessible, give the link and ask the user to attach it. Follow appeal history in the court's records when it changes the weight or outcome of the case.
+Check the citation, date and case title. If the PDF viewer fails, search the same court's site by citation for a separately published HTML judgment. A court summary can help identify the decision. If no accessible official version contains the complete reasons and order, give the link and ask the user to attach the judgment. Follow appeal history in the court's records when it changes the weight or outcome of the case.
 
 ## ADGM Courts
 
