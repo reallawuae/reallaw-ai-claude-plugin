@@ -66,7 +66,9 @@ Case law searches use public citations and legal terms with the available search
 
 Claude reads the judgment using the web or document-reading tools available in your session. If a cited law needs verification and the realLaw AI connector is available, Claude sends the law citation to realLaw AI and uses the returned document reference to retrieve the statutory text. The judgment file stays outside that MCP exchange.
 
-The plugin connects to `https://api.reallaw.ai/mcp`. Claude sends only the arguments a tool needs, such as search phrases, document references, filters, and dates; the plugin does not request your conversation history. realLaw AI keeps operational logs of tool calls and, on plans with a monthly limit, records which documents your account reads. Avoid including confidential or personal information that the research does not need.
+When Claude calls a realLaw AI tool at `https://api.reallaw.ai/mcp`, it sends the arguments for that call, such as search phrases, document references, filters, and dates. The plugin does not request your conversation history. Avoid including confidential or personal information that the research does not need.
+
+realLaw AI logs tool calls and, on plans with a monthly limit, records which documents your account reads. It keeps usage and diagnostic logs for as long as needed to operate and secure the service, meet legal obligations, or handle legal claims. It then deletes or anonymizes those logs.
 
 The repository contains only instructions and connection settings: no local server, scripts, or credentials. Sign-in happens on the realLaw AI website; never paste passwords or access tokens into a conversation.
 
@@ -78,7 +80,7 @@ See the [realLaw AI Privacy Policy](https://reallaw.ai/privacy-policy) for data 
 - **Wrong account connected:** disconnect and reconnect with the intended realLaw AI account. Changing your website login does not change an existing connection.
 - **Document limit reached:** search and digest listings keep working; full documents are available again on the reset date shown by the access check.
 
-For account and connection help, contact [support@reallaw.ai](mailto:support@reallaw.ai).
+For account or connection help, or to request access to, correction of, or deletion of your personal data, email [support@reallaw.ai](mailto:support@reallaw.ai).
 
 ## License
 
