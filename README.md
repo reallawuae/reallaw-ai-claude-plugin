@@ -70,7 +70,7 @@ The plugin connects to `https://api.reallaw.ai/mcp`. Claude sends only the argum
 
 The repository contains only instructions and connection settings: no local server, scripts, or credentials. Sign-in happens on the realLaw AI website; never paste passwords or access tokens into a conversation.
 
-See the [realLaw AI Privacy Policy](https://reallaw.ai/privacy-policy) for data handling and retention. Claude's processing is governed by Anthropic's policies.
+See the [realLaw AI Privacy Policy](https://app.reallaw.ai/en/privacy_policy) for data handling and retention. Claude's processing is governed by Anthropic's policies.
 
 ## Support
 
