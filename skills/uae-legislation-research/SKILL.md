@@ -13,7 +13,7 @@ Use realLaw AI for published legislation evidence and answer in the user's langu
 - For an explicitly requested other country, call `list_legislation_filters(filterType="country", limit=50)` without `query`. Each item gives `key` (stored code) and `label` (stored name). Match the country to its label; pass the exact key as `country`, never a name or guessed ISO code.
 - A limited/filtered list can miss a supported country. Retry with a shorter common name or a known code; clarify if unresolved. No match does not prove unsupported. Never fall back to UAE.
 - Keep the same `country` on every document/filter call and cursor chunk; query countries separately for comparisons.
-- Catalog entry means supported; no documents/filters means empty results. `metadata.country` is the actual document country.
+- A country listed in the catalog is supported even if no documents or filters are returned. Read the document's actual country from `country` in `metadata`.
 
 ## Core rules
 
@@ -60,7 +60,7 @@ Use realLaw AI for published legislation evidence and answer in the user's langu
 - Always include compact `recentDigests`; topic `query` never filters it. Completely retrieve each digest whose content you present; list unread ones by `title`, `releaseDate`, and `sourceUrl` only.
 - If `noTopicCandidatesMessageRequired=true`, or no candidate remains relevant after complete inspection, state that no direct matches were found and label `recentDigests` as broader period coverage, never direct matches.
 - When `recentDigestsTruncated=true`, disclose that additional digest documents exist beyond the returned limit.
-- Use `period.dateField=releaseDate`: `releaseDate` is the issue date; `createdAt` is the edition-record creation timestamp.
+- In `period`, `dateField` is always `releaseDate`, the issue date used for filtering. `createdAt` is when the edition record was created.
 - Reference results contain identity metadata, not text; completely retrieve selected matches unless the four-field metadata-only exception applies.
 - For both `document` and `candidates`, verify title, number, and year against the request; clarify if unresolved. One returned candidate does not prove uniqueness; `limit` may hide alternatives.
 
