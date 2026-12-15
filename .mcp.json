@@ -2,11 +2,7 @@
   "mcpServers": {
     "reallaw-ai": {
       "type": "http",
-      "url": "https://api.reallaw.ai/mcp",
-      "oauth": {
-        "clientId": "realai-claude-plugin-mcp",
-        "callbackPort": 53280
-      }
+      "url": "https://api.reallaw.ai/mcp"
     }
   }
 }
