@@ -18,7 +18,7 @@ For a known case, start with its identifiers. For a dispute, identify the issue,
 ## Choose sources and filters
 
 1. Call `list_case_law_filters` without arguments. Each entry in `sources` gives a `value` and a `count`. Stop here if the user only wants the indexed sources. For a topic across all sources without source-specific filters, omit `source` and `params` in the search.
-2. For a source-specific search, copy the chosen `sources[].value` into `source`. Call `list_case_law_filters` again with that source and any applicable `query`, `exact`, `innerId`, `dateFrom` and `dateTo`. Keep these arguments and any selected filters when refining the same search. Search each source separately and clear `params` when switching sources.
+2. For a source-specific search, copy the `value` of the selected entry in `sources` into `source`. Call `list_case_law_filters` again with that source and any applicable `query`, `exact`, `innerId`, `dateFrom` and `dateTo`. Keep these arguments and any selected filters when refining the same search. Search each source separately and clear `params` when switching sources.
 3. Inspect each requested key in the returned `params`. Use the table below to interpret its `values` field.
 4. Build a new `params` object with a nonempty array for each selected key. Values within a key are alternatives, as in `{"caseYear":[2024,2025]}`. Different keys must all match. Omit `country`, `language` and legislation filters.
 
@@ -55,19 +55,19 @@ If an argument is rejected, check its type and the source's filters, correct it 
 
 ### Worked filter examples
 
-Both examples use illustrative values. Start with `list_case_law_filters` using `{}`. Proceed with `dc.gov.ae` only if it appears in `sources[].value`. Choose identifiers and options from the user's request and the current filter response.
+For each Dubai example, call `list_case_law_filters` without arguments. Find the Dubai Courts entry in `sources` and pass its exact `value` as `source` in both the filter and search calls. If the source is unclear, check the available court filters before proceeding. The identifiers and options below are illustrative.
 
 **Dubai case 00123 of 2025 with subtype code 13 supplied in the citation**
 
-1. Call `list_case_law_filters` with `{"source":"dc.gov.ae"}`.
+1. Call `list_case_law_filters` with only the selected `source`.
 2. Suppose `caseNumber` is a `keyword` without `values`, and the options for `caseYear` and `caseSubtypeCode` include `2025` and `"13"` respectively. Keep the case number and code as strings. Leave decision dates open because the citation gives only the case year.
-3. Call `search_case_law` with `{"source":"dc.gov.ae","params":{"caseNumber":["00123"],"caseYear":[2025],"caseSubtypeCode":["13"]},"limit":3}`.
+3. Call `search_case_law` with the same `source`, set `params` to `{"caseNumber":["00123"],"caseYear":[2025],"caseSubtypeCode":["13"]}` and set `limit` to `3`.
 
 **Dubai labour judgments issued in 2025 containing the phrase شرط عدم المنافسة**
 
-1. Call `list_case_law_filters` with `{"source":"dc.gov.ae","query":"شرط عدم المنافسة","exact":true,"dateFrom":"2025-01-01","dateTo":"2025-12-31"}`.
-2. If `params.caseType.values` includes `{"value":"عمالي","count":8}`, copy only `"عمالي"` into the `caseType` array. Keep the phrase and decision dates unchanged.
-3. Call `search_case_law` with `{"source":"dc.gov.ae","query":"شرط عدم المنافسة","exact":true,"dateFrom":"2025-01-01","dateTo":"2025-12-31","params":{"caseType":["عمالي"]},"limit":2}`.
+1. Call `list_case_law_filters` with the selected `source` and these additional arguments `{"query":"شرط عدم المنافسة","exact":true,"dateFrom":"2025-01-01","dateTo":"2025-12-31"}`.
+2. In the returned `params`, inspect the `values` list for `caseType`. If it includes `{"value":"عمالي","count":8}`, copy only `"عمالي"` into the `caseType` array.
+3. Call `search_case_law` with the same `source`, `query`, `exact`, `dateFrom` and `dateTo`. Set `params` to `{"caseType":["عمالي"]}` and `limit` to `2`.
 
 For the same phrase across all sources, case types and dates, use `search_case_law` with `{"query":"شرط عدم المنافسة","exact":true,"limit":2}`. Omit `exact` to allow the terms in any order only if the user did not require the phrase.
 
