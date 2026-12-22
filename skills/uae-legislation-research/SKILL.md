@@ -7,7 +7,7 @@ description: Use for legislation, compliance, tax, legal updates and digests in 
 
 Use published realLaw AI documents as evidence and answer in the user's language. The default country is the UAE.
 
-For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions directly. For a requested search or verification, use `list_case_law_filters` then `search_case_law`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
+For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions directly. For a requested search or verification, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
 
 ## Choose the country
 
@@ -30,8 +30,8 @@ For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions dir
 - Snippets and compact matches are discovery-only. Use them to identify, rank, or discard candidates, not for content or direct relevance claims.
 - Do not infer missing metadata, legal effect or identity. If complete evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
 - Cite each conclusion/document with a clickable Markdown link to its returned `sourceUrl`, including metadata-only lists. Never invent URLs.
-- On limited accounts, the first successful `get_law_document` read of each edition counts once per monthly period. Additional fragments and rereads in the same period consume no further allowance. A continuation in a new period can count again. Read only the documents needed.
-- If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions already counted this period. Searches, digest listings and case law remain available.
+- Legislation and judgments share one monthly allowance. On limited accounts, the first successful read of each legislation edition or judgment record counts once per period. Different judgment IDs in one case count separately. Further fragments and rereads in that period are free. A continuation in a new period can count again. Read only the documents needed.
+- If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions and judgment records already counted this period. Searches, filters, reference lookups and digest listings remain available.
 
 ## Check access
 
@@ -39,7 +39,7 @@ For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions dir
 - Report the exact `planName` for plan questions, even when the allowance is exhausted. It identifies the plan that sets this user's MCP limits. Never infer a plan from the remaining allowance.
 - For access or limit questions, report the current status and, when limited, `documents.remainingPercent` and `documents.resetsAt`. Both fields are null without a limit.
 - On `accessAllowed=true`, resume the original request if still pending.
-- On `accessAllowed=false`, apply the limit rule above. Use `documents.resetsAt` from the access check or `resetsAt` from a `get_law_document` limit error. On technical error, access is unverified, not denied.
+- On `accessAllowed=false`, apply the limit rule above. Use `documents.resetsAt` from the access check or `resetsAt` from a `get_law_document` or `get_case_law_document` limit error. On technical error, access is unverified, not denied.
 - Website sign-in does not switch the OAuth-linked account. An access check cannot confirm a payment or change a subscription.
 
 ## Route the request

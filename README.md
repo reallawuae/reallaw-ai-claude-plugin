@@ -31,7 +31,7 @@ For legislation, Claude searches realLaw AI, reads selected documents in full an
 
 For case law, Claude checks available sources and filters before searching, typically with Arabic legal terms. Topic searches rank by relevance first. Searches using only filters show the newest decisions first. A case year may differ from the decision year.
 
-Claude reads the reasons and final order before explaining a holding. It cites the court, case number, decision date and source link when available. Abu Dhabi Judicial Department (ADJD) links open a shared judgments catalogue. Use each decision's identifiers to locate it there.
+Search results include metadata, links and short excerpts. Claude opens selected records separately and reads all available fragments to verify the reasons and final order before explaining a holding. It cites the court, case number, decision date and source link when available. Abu Dhabi Judicial Department (ADJD) links open a shared judgments catalogue. Use each decision's identifiers to locate it there.
 
 Coverage varies by court. If a court is unavailable, a search finds no matches or the text is incomplete, Claude explains the gap. The skill does not search the public web for judgments. You can provide a copy for analysis.
 
@@ -39,7 +39,7 @@ Coverage varies by court. If a court is unavailable, a search finds no matches o
 
 To connect your realLaw AI account, use the plugin's **Connectors** tab in Claude apps or select `reallaw-ai` under `/mcp` in Claude Code. Your organization may require an owner to enable the connector first.
 
-All plans support the OAuth connection. On plans with a monthly document limit, the first read of each legislation edition in a period counts once. You can finish or reread that edition in the same period without using another read. Searches, filters, reference lookups, digest listings and judgment texts are exempt.
+All plans support the OAuth connection. Searches, filters, reference lookups and digest listings are free. On limited plans, legislation and judgments share one monthly allowance. The first successful read of each legislation edition or judgment record counts once per period. Reading three distinct records in the same case uses three points. You can finish or reread the same record in that period for free. A continuation in a new period can count again.
 
 Ask Claude to check your current plan and access. If you have a monthly limit, Claude can also report the remaining percentage and reset date. The check cannot confirm a payment. The plugin does not create accounts or change plans.
 
@@ -47,7 +47,7 @@ Ask Claude to check your current plan and access. If you have a monthly limit, C
 
 | Tool | Purpose |
 | --- | --- |
-| `get_access_status` | Check your current plan, whether you can read new legislation editions and, if limited, the remaining percentage and reset date |
+| `get_access_status` | Check your current plan, whether you can open new legislation editions and judgment records and, if limited, the remaining percentage and reset date |
 | `search_legislation_keywords` | Find English legal phrases used in the corpus |
 | `list_legislation_filters` | Resolve supported countries and legislation filters |
 | `search_legislation` | Search legislation by topic and filters |
@@ -55,17 +55,18 @@ Ask Claude to check your current plan and access. If you have a monthly limit, C
 | `get_law_document` | Read a legislation document in full, in chunks if necessary |
 | `get_legislation_news_digests` | Find legal updates and recent digests |
 | `list_case_law_filters` | List indexed UAE judgment sources, counts and source-specific filters. One source can cover several courts |
-| `search_case_law` | Retrieve matching UAE judgments, including available text, identifiers, dates, excerpts and source links |
+| `search_case_law` | Find UAE judgments by metadata, dates and topic. Returns identifiers, excerpts and available links |
+| `get_case_law_document` | Read a selected judgment by record ID, in fragments if necessary |
 
 The tools retrieve realLaw AI content and your account's access status. They do not amend or publish legislation, change subscriptions, or make payments.
 
 ## Privacy
 
-When Claude calls a tool at `https://api.reallaw.ai/mcp`, realLaw AI receives the arguments for that call. These may include search phrases, a court, a case number, dates, filters or a law citation. A case search can return the full judgment text to Claude. The plugin does not request conversation history.
+When Claude calls a tool at `https://api.reallaw.ai/mcp`, realLaw AI receives the arguments for that call. These may include search phrases, a court, a case number, dates, filters or a law citation. A judgment search returns candidates. A separate read request sends the selected record ID and can return the full text to Claude in fragments. The plugin does not request conversation history.
 
 The case law tools do not take file uploads. For a separate search or verification, Claude can send case identifiers and relevant legal terms. The skill instructs Claude to omit party names, confidential facts and file contents from searches.
 
-realLaw AI logs tool calls, including search queries, and tracks legislation documents read on plans with a monthly limit. It keeps usage and diagnostic logs for as long as needed to operate and secure the service, meet legal obligations, or handle legal claims. It then deletes or anonymizes those logs.
+realLaw AI logs tool calls, including search queries, and tracks legislation editions and judgment records read on plans with a monthly limit. It keeps usage and diagnostic logs for as long as needed to operate and secure the service, meet legal obligations, or handle legal claims. It then deletes or anonymizes those logs.
 
 The repository contains only instructions and connection settings: no local server, scripts, or credentials. Sign-in happens on the realLaw AI website; never paste passwords or access tokens into a conversation.
 
@@ -75,7 +76,7 @@ See the [realLaw AI Privacy Policy](https://reallaw.ai/privacy-policy) for data 
 
 - **Sign-in or tools unavailable:** check the `reallaw-ai` connection in `/mcp` or in the plugin's Connectors tab, and reconnect if needed.
 - **Wrong account connected:** disconnect and reconnect with the intended realLaw AI account. Changing your website login does not change an existing connection.
-- **Document limit reached** — You can still research judgments, search legislation, list digests and finish editions already counted in this period. New legislation reads resume on the reset date shown by the access check.
+- **Document limit reached** — You can still search legislation and judgments, list digests and finish or reread records already counted in this period. You can open new documents on the reset date shown by the access check.
 
 For account or connection help, or to request access to, correction of, or deletion of your personal data, email [support@reallaw.ai](mailto:support@reallaw.ai).
 
