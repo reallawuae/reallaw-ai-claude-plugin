@@ -13,14 +13,14 @@ Both skills search through your connected realLaw AI account. **Legislation Rese
 - Get summaries, explanations, and comparisons of laws, with a link to every source document.
 - Follow legislation news and digests for any period.
 - Find UAE judgments by topic or decision date. Court and case number filters vary by source. Compare the material facts, reasoning and final orders across decisions.
-- Check your account's access, how much of the monthly document limit is left (in percent), and when it resets.
+- Check whether your connected account can open new documents.
 
 ## Example requests
 
 - “Use realLaw AI to find Federal Decree-Law No. 47 of 2022 and summarize its key provisions.”
 - “Find in-force federal UAE laws on private-sector employment termination and summarize up to two of them.”
 - “Show recent UAE legislation digests and corporate tax updates for the last 14 days.”
-- “Check my realLaw AI access and how much of my monthly document limit is left.”
+- “Can I open new documents with my realLaw AI account?”
 - “Find Dubai judgments on non-compete clauses and explain which facts mattered to the court.”
 
 In Claude Code, invoke either skill directly with `/reallaw-ai:uae-legislation-research` or `/reallaw-ai:dubai-courts-case-law`.
@@ -35,19 +35,17 @@ Search results include metadata, links and short excerpts. Claude opens selected
 
 Coverage varies by court. If a court is unavailable, a search finds no matches or the text is incomplete, Claude explains the gap. The skill does not search the public web for judgments. You can provide a copy for analysis.
 
-## Account and plans
+## Account access
 
 To connect your realLaw AI account, use the plugin's **Connectors** tab in Claude apps or select `reallaw-ai` under `/mcp` in Claude Code. Your organization may require an owner to enable the connector first.
 
-All plans support the OAuth connection. Searches, filters, reference lookups and digest listings are free. On limited plans, legislation and judgments share one monthly allowance. The first successful read of each legislation edition or judgment record counts once per period. Reading three distinct records in the same case uses three points. You can finish or reread the same record in that period for free. A continuation in a new period can count again.
-
-Ask Claude to check your current plan and access. If you have a monthly limit, Claude can also report the remaining percentage and reset date. The check cannot confirm a payment. The plugin does not create accounts or change plans.
+Ask Claude to check whether you can open new documents. If you ask about usage, Claude can report the remaining percentage and reset date when a limit applies. If a limit blocks a new read, Claude tells you when access resets. Routine searches and successful reads require no usage report.
 
 ## Tools
 
 | Tool | Purpose |
 | --- | --- |
-| `get_access_status` | Check your current plan, whether you can open new legislation editions and judgment records and, if limited, the remaining percentage and reset date |
+| `get_access_status` | Check whether the linked account can open new legislation editions and judgment records |
 | `search_legislation_keywords` | Find English legal phrases used in the corpus |
 | `list_legislation_filters` | Resolve supported countries and legislation filters |
 | `search_legislation` | Search legislation by topic and filters |
@@ -66,7 +64,7 @@ When Claude calls a tool at `https://api.reallaw.ai/mcp`, realLaw AI receives th
 
 The case law tools do not take file uploads. For a separate search or verification, Claude can send case identifiers and relevant legal terms. The skill instructs Claude to omit party names, confidential facts and file contents from searches.
 
-realLaw AI logs tool calls, including search queries, and tracks legislation editions and judgment records read on plans with a monthly limit. It keeps usage and diagnostic logs for as long as needed to operate and secure the service, meet legal obligations, or handle legal claims. It then deletes or anonymizes those logs.
+realLaw AI logs tool calls, including search queries. When a document limit applies, it tracks which legislation editions and judgment records the account reads. It keeps usage and diagnostic logs for as long as needed to operate and secure the service, meet legal obligations, or handle legal claims. It then deletes or anonymizes those logs.
 
 The repository contains only instructions and connection settings: no local server, scripts, or credentials. Sign-in happens on the realLaw AI website; never paste passwords or access tokens into a conversation.
 

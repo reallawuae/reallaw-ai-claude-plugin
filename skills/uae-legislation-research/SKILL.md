@@ -1,6 +1,6 @@
 ---
 name: uae-legislation-research
-description: Use for legislation, compliance, tax, legal updates and digests in realLaw AI for the UAE or another explicitly requested supported country. Verify laws cited in judgments. Check the current realLaw AI plan, access and document limits, including retries after a limit error or a reported realLaw AI payment, renewal, plan or account change.
+description: Use when researching legislation, compliance, tax, legal updates or digests in realLaw AI for the UAE or another explicitly requested supported country. Also use when verifying laws cited in judgments, checking account access or retrying a request after an access error.
 ---
 
 # Legislation Research
@@ -30,15 +30,16 @@ For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions dir
 - Snippets and compact matches are discovery-only. Use them to identify, rank, or discard candidates, not for content or direct relevance claims.
 - Do not infer missing metadata, legal effect or identity. If complete evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
 - Cite each conclusion/document with a clickable Markdown link to its returned `sourceUrl`, including metadata-only lists. Never invent URLs.
-- Legislation and judgments share one monthly allowance. On limited accounts, the first successful read of each legislation edition or judgment record counts once per period. Different judgment IDs in one case count separately. Further fragments and rereads in that period are free. A continuation in a new period can count again. Read only the documents needed.
+- Read only the documents needed. Do not check access before routine searches or reads. Do not mention usage, remaining access or reset dates after successful research unless the user asks.
 - If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions and judgment records already counted this period. Searches, filters, reference lookups and digest listings remain available.
 
 ## Check access
 
+- Only the first successful read of each legislation edition or judgment ID counts toward the shared monthly limit. Different judgment IDs in one case count separately. Searches, filters, reference lookups, digest listings and additional reads of the same record within the period do not count. A continuation in a new period can count again.
 - For a realLaw AI plan, access or limit question, reported changes to the linked realLaw AI account (payments, renewals, plan changes or account switches), or a retry after a limit error, call `get_access_status` once. A repeated original request counts as a retry. Do not poll or reuse an earlier denial.
-- Report the exact `planName` for plan questions, even when the allowance is exhausted. It identifies the plan that sets this user's MCP limits. Never infer a plan from the remaining allowance.
-- For access or limit questions, report the current status and, when limited, `documents.remainingPercent` and `documents.resetsAt`. Both fields are null without a limit.
-- On `accessAllowed=true`, resume the original request if still pending.
+- Report the exact `planName` only for plan questions, even if the limit has been reached. Never infer it from usage.
+- For access-only questions, say whether new documents can be opened. Only if the user asks about limits or usage, report `documents.remainingPercent` and `documents.resetsAt`. If both are null, there is no document limit.
+- On `accessAllowed=true`, resume the original request if still pending. A successful retry does not require a usage report.
 - On `accessAllowed=false`, apply the limit rule above. Use `documents.resetsAt` from the access check or `resetsAt` from a `get_law_document` or `get_case_law_document` limit error. On technical error, access is unverified, not denied.
 - Website sign-in does not switch the OAuth-linked account. An access check cannot confirm a payment or change a subscription.
 
