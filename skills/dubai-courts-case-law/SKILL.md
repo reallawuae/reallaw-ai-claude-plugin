@@ -1,21 +1,42 @@
 ---
 name: dubai-courts-case-law
-description: Use to find, verify, compare or explain UAE court judgments and appeals by topic, citation, case number, court or date. Also use to analyze a UAE judgment supplied by the user or to research how UAE courts applied a law.
+description: Use when finding, verifying, comparing or explaining UAE court judgments and appeals, analyzing a supplied judgment, researching how courts applied a law or calculating case law statistics such as decision counts, outcomes, acquittal rates and average durations.
 ---
 
 # UAE Case Law Research
 
-Base findings on the decision text. Answer in the user's language and preserve published case numbers, dates and citations.
+Use aggregate data for statistics and decision text for individual findings. Answer in the user's language and preserve published case numbers, dates and citations.
 
 ## Identify the request
 
+- For a user-provided set, analyze only the supplied decisions. If asked how many of those decisions were acquittals, count the verified findings in that set and report any unreadable or ambiguous decisions. Do not call `get_case_law_statistics` for that count or send the documents to a tool.
+- For counts, trends, distributions, acquittal rates or mean durations across indexed decisions, call `get_case_law_statistics` directly when its filters cover the requested scope. Skip access checks, search, filter discovery and document reads for the calculation. If the user requests a comparison with their documents, report the two samples separately. Look up individual examples only when requested.
 - For a judgment supplied by the user, read it directly and identify it as user-provided. Look it up only if the user asks to locate or verify it. If the user also requests related decisions, search for those separately. Identify any missing pages, reasons or order.
-- For a case lookup or research question, use `list_case_law_filters`, then `search_case_law`. Read selected judgments with `get_case_law_document`. Keep judgment searches within the realLaw AI index. Do not fill gaps from the web or memory. Send only public identifiers, legal terms and filters. Omit party names, confidential facts and file contents.
+- For research on individual judgments, use `list_case_law_filters`, then `search_case_law`. Read selected judgments with `get_case_law_document`. Keep judgment searches within the realLaw AI index. Do not fill gaps from the web or memory. Send only public identifiers, legal terms and filters. Omit party names, confidential facts and file contents.
 - If a search requires sign-in, ask the user to connect realLaw AI. If the tools are unavailable, explain that the search could not run and offer to read a supplied decision.
 
 For a known case, start with its identifiers. For a dispute, identify the issue, material facts, forum and procedural stage. Search distinct issues separately, including jurisdiction, limitation periods and the effect of earlier decisions when relevant. Preserve the requested court, level, case type, identifiers and period throughout.
 
-## Choose sources and filters
+## Case law statistics
+
+Choose one metric per call. Use the tool schema for the supported codes and their meanings.
+
+| Question about published decisions | Arguments |
+| --- | --- |
+| How many appeals upheld an acquittal? | `{"metric":"case_count","filters":{"caseCategory":["CRIMINAL"],"courtInstance":["APPEAL"],"appealOutcome":["UPHELD"],"verdict":["ACQUITTED"]}}` |
+| What actions did courts take in civil cases in 2025? | `{"metric":"outcome_distribution","filters":{"caseCategory":["CIVIL"],"year":[2025]}}` |
+| What share of first-instance verdicts were acquittals across all criminal subcategories? | `{"metric":"acquittal_rate"}` |
+| How long did Dubai labour cases take on average each year? | `{"metric":"average_duration","filters":{"jurisdiction":["DUBAI"],"caseCategory":["LABOR"]},"groupBy":["year"]}` |
+
+- Use `filters` with 1–100 alternatives per field. All fields must match. `dateFrom` and `dateTo` are single inclusive decision dates in `YYYY-MM-DD`. `year` takes integers. Omit unused fields. Search arguments such as `params` and `query` are unsupported. `source` is the publisher and `jurisdiction` is the judicial system. Neither identifies a specific court.
+- `outcome` describes the current court action, `appealOutcome` the review result and `verdict` the criminal finding. `UNKNOWN` means undetermined. `NOT_APPLICABLE` means the field does not apply.
+- Use up to three distinct `groupBy` keys. To discover subtypes, request `{"metric":"case_count","groupBy":["source","caseSubcategory"]}`. Reuse exact non-null strings with their source, including leading zeros. If the result exceeds 500 groups, reduce the breakdown or agree on a narrower scope.
+- For `acquittal_rate`, the server selects `CRIMINAL` and `FIRST_INSTANCE`. Never filter or group this rate by `verdict`, `outcome` or `appealOutcome`. Report `acquitted` out of `classified` (acquitted plus convicted), `percentage`, `unknown` and `classificationCoverage`. Check the count before interpreting a rounded 0%.
+- For `average_duration`, give `averageDays`, `withDuration` and `missingDuration`. Zero days count. Dubai Courts reports duration directly. ADJD uses the days from registration to judgment. The current MOJ parser supplies no duration. Explain these differences when comparing sources.
+- Give the filters, `total` and overall figures from the top level. Never average group rates or means. A `null` rate or mean is unavailable. Explain `reason` as no matching decisions (`NO_MATCHING_DECISIONS`), no classified verdicts (`NO_CLASSIFIED_VERDICTS`) or no known durations (`NO_KNOWN_DURATION`).
+- State that `geographicCoverage` is `PARTIAL`. Results cover published decisions in the index. Several documents may concern the same case or person. Do not generalize to all UAE courts. Aggregate responses contain no individual source links. If the metric, requested scope or tool is unavailable, explain the gap. Never estimate totals from search hits, filter counts or a sample of texts.
+
+## Choose sources and filters for judgment searches
 
 1. Call `list_case_law_filters` without arguments. Each entry in `sources` gives a `value` and a `count`. Stop here if the user only wants the indexed sources. For a topic across all sources without source-specific filters, omit `source` and `params` in the search.
 2. For a source-specific search, copy the `value` of the selected entry in `sources` into `source`. Call `list_case_law_filters` again with that source and any applicable `query`, `exact`, `innerId`, `dateFrom` and `dateTo`. Keep these arguments and any selected filters when refining the same search. Search each source separately and clear `params` when switching sources.
@@ -85,11 +106,11 @@ Use identifiers, dates, titles, `snippets` and `score` to select only the record
 
 Do not check access before routine searches or reads. Do not mention usage or reset dates after successful research unless the user asks.
 
-Only the first successful read of each judgment `id` counts toward the monthly limit shared with legislation. Three distinct records in one court case count separately. Searches, filters, further fragments and rereads within the same period do not count. A continuation in a new period can count again.
+Only the first successful read of each judgment `id` counts toward the monthly limit shared with legislation. Three distinct records in one court case count separately. Statistics, searches, filters, further fragments and rereads within the same period do not count. A continuation in a new period can count again.
 
-On `document_limit_reached`, report `resetsAt`. Searches, filters and records or legislation editions already counted this period remain available. For a later retry, a question about access, limits or the account plan, or a reported account change, call `get_access_status` once. Resume pending work on `accessAllowed=true`. On `accessAllowed=false`, report `documents.resetsAt`. Report `planName` only for plan questions and the remaining percentage only when asked about usage or limits. Never poll.
+On `document_limit_reached`, report `resetsAt`. Statistics, searches, filters and records or legislation editions already counted this period remain available. For a later retry, a question about access, limits or the account plan, or a reported account change, call `get_access_status` once. Resume pending work on `accessAllowed=true`. On `accessAllowed=false`, report `documents.resetsAt`. Report `planName` only for plan questions and the remaining percentage only when asked about usage or limits. Never poll.
 
-## Report findings
+## Report findings for individual judgments
 
 **For each judgment you mention from `search_case_law`, always show its `source_url` as a clickable Markdown link when present.** Preserve the exact URL, including all query parameters. This applies to short answers, lists, comparisons, references alone and unverified decisions.
 

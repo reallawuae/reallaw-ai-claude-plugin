@@ -5,13 +5,13 @@
     "email": "support@reallaw.ai"
   },
   "metadata": {
-    "description": "Official realLaw AI plugin for finding and reading legislation, legal updates and UAE court judgments."
+    "description": "Official realLaw AI plugin for legislation, legal updates, UAE judgments and case law statistics."
   },
   "plugins": [
     {
       "name": "reallaw-ai",
       "source": "./",
-      "description": "Search legislation, legal updates and UAE court judgments with a connected realLaw AI account. Read selected documents, compare decisions and follow available source links."
+      "description": "Search legislation, legal updates and UAE judgments with a connected realLaw AI account. Read and compare decisions, follow source links and calculate statistics for published judgments."
     }
   ]
 }

@@ -7,7 +7,9 @@ description: Use when researching legislation, compliance, tax, legal updates or
 
 Use published realLaw AI documents as evidence and answer in the user's language. The default country is the UAE.
 
-For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions directly. For a requested search or verification, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
+For UAE judgments follow `dubai-courts-case-law`. For a user-provided set, analyze and count the supplied judgments directly. For decision counts, outcome distributions, acquittal rates and average durations across indexed decisions, call `get_case_law_statistics` directly when the requested filters are supported. Report partial coverage of published decisions. Aggregates require no document reads.
+
+For a requested search or verification of individual judgments, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
 
 ## Choose the country
 
@@ -31,11 +33,11 @@ For UAE judgments follow `dubai-courts-case-law`. Analyze supplied decisions dir
 - Do not infer missing metadata, legal effect or identity. If complete evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
 - Cite each conclusion/document with a clickable Markdown link to its returned `sourceUrl`, including metadata-only lists. Never invent URLs.
 - Read only the documents needed. Do not check access before routine searches or reads. Do not mention usage, remaining access or reset dates after successful research unless the user asks.
-- If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions and judgment records already counted this period. Searches, filters, reference lookups and digest listings remain available.
+- If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions and judgment records already counted this period. Searches, filters, reference lookups, digest listings and judgment statistics remain available.
 
 ## Check access
 
-- Only the first successful read of each legislation edition or judgment ID counts toward the shared monthly limit. Different judgment IDs in one case count separately. Searches, filters, reference lookups, digest listings and additional reads of the same record within the period do not count. A continuation in a new period can count again.
+- Only the first successful read of each legislation edition or judgment ID counts toward the shared monthly limit. Different judgment IDs in one case count separately. Searches, filters, reference lookups, digest listings, judgment statistics and additional reads of the same record within the period do not count. A continuation in a new period can count again.
 - For a realLaw AI plan, access or limit question, reported changes to the linked realLaw AI account (payments, renewals, plan changes or account switches), or a retry after a limit error, call `get_access_status` once. A repeated original request counts as a retry. Do not poll or reuse an earlier denial.
 - Report the exact `planName` only for plan questions, even if the limit has been reached. Never infer it from usage.
 - For access-only questions, say whether new documents can be opened. Only if the user asks about limits or usage, report `documents.remainingPercent` and `documents.resetsAt`. If both are null, there is no document limit.
