@@ -9,7 +9,9 @@ Use published realLaw AI documents as evidence and answer in the user's language
 
 For UAE judgments follow `dubai-courts-case-law`. For a user-provided set, analyze and count the supplied judgments directly. For decision counts, outcome distributions, acquittal rates and average durations across extracted decisions with nonempty text, call `get_case_law_statistics` directly when the requested filters are supported. Report partial coverage of published decisions. Aggregates require no document reads.
 
-For a requested search or verification of individual judgments, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
+For a requested search or verification of individual judgments, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`.
+
+In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and an indexed judgment with its own `source_url` when present.
 
 ## Choose the country
 
@@ -30,7 +32,7 @@ For a requested search or verification of individual judgments, use `list_case_l
 - If intent is ambiguous, treat it as content-bearing.
 - Complete retrieval may be skipped only for compact `recentDigests` coverage lists or when the user explicitly requests metadata-only output limited to `title`, `sourceRef`, `releaseDate`, and `sourceUrl`. For metadata-only requests return only the requested fields. `createdAt` is not part of this exception.
 - Snippets and compact matches are discovery-only. Use them to identify, rank, or discard candidates, not for content or direct relevance claims.
-- Do not infer missing metadata, legal effect or identity. If complete evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
+- Do not infer missing metadata, legal effect or identity. If complete legislative evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
 - Cite each conclusion with a clickable Markdown link to the returned `sourceUrl`. In a metadata-only list, link a requested value such as `releaseDate` to `sourceUrl` without adding fields. Never invent URLs.
 - Read only the documents needed. Do not check access before routine searches or reads. Do not mention usage, remaining access or reset dates after successful research unless the user asks.
 
