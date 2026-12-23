@@ -1,7 +1,7 @@
 {
   "name": "reallaw-ai",
   "displayName": "realLaw AI",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "license": "MIT",
   "icon": "./assets/icon.png",
   "description": "Search legislation, legal updates and UAE judgments with a connected realLaw AI account. Read and compare decisions, follow source links and calculate statistics for published judgments.",

@@ -38,7 +38,7 @@ For individual judgments, Claude checks available sources and filters before sea
 
 Search results include metadata, links and short excerpts. Claude opens selected records separately and reads all available fragments to verify the reasons and final order before explaining a holding. It cites the court, case number, decision date and source link when available. Abu Dhabi Judicial Department (ADJD) links open a shared judgments catalogue. Use each decision's identifiers to locate it there.
 
-Coverage varies by court. If you ask for web research and Web Search is available, Claude can check a court website when an index search returns no decisions or a confirmed record has no judgment text. It searches only the site you specify or looks up the relevant court website if you leave the choice open. This sends public case identifiers or legal terms to Web Search. Claude cites the page it verifies and explains any remaining gaps. You can limit the search to realLaw AI or provide a copy for analysis.
+Coverage varies by court. Claude searches realLaw AI first. If the index returns no matches for a judgment or topic, or the text of a confirmed record is missing, Claude can automatically use Web Search when available and within the scope of your request. It searches only the site you specify or looks up the relevant court website if you leave the choice open. This sends public case identifiers or legal terms to Web Search. Claude cites the page it verifies and explains any remaining gaps. You can limit the search to realLaw AI or provide a copy for analysis.
 
 ## Account access
 
@@ -60,7 +60,7 @@ Ask Claude to check whether you can open new documents. If you ask about usage, 
 | `list_case_law_filters` | List indexed UAE judgment sources, counts and source-specific filters. One source can cover several courts |
 | `search_case_law` | Find UAE judgments by metadata, dates and topic. Returns identifiers, excerpts and available links |
 | `get_case_law_document` | Read a selected judgment by record ID, in fragments if necessary |
-| `list_case_law_web_sources` | List official court websites for optional web search after an empty search or a missing judgment |
+| `list_case_law_web_sources` | List official court websites for Web Search when the index has no matches or a judgment text is missing |
 | `get_case_law_statistics` | Count published decisions, compare outcomes and calculate acquittal rates or mean duration with optional filters and groupings |
 
 The tools retrieve realLaw AI content and your account's access status. They do not amend or publish legislation, change subscriptions, or make payments.

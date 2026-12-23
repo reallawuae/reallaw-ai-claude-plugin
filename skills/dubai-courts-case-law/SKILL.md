@@ -77,9 +77,9 @@ If an argument is rejected, check its type and the source's filters, correct it 
 
 ### Web search for a missing judgment
 
-If the user requested web research and Web Search is available, run Web Search only in these two cases.
+For requests to find or verify judgments, search realLaw AI first. When available and within the requested scope, run Web Search as an automatic fallback only in these two cases.
 
-- `search_case_law` returns `itemList=[]` after a successful search.
+- `search_case_law` returns `itemList=[]` after a successful search and no other query found matches for the same judgment or topic.
 - `get_case_law_document` returns `not_found` for a confirmed `caseId`.
 
 Skip this step for statistics, requests limited to realLaw AI or supplied documents, access limits and other errors. Filter counts, unrelated candidates, empty snippets and `invalid_cursor` do not qualify.
