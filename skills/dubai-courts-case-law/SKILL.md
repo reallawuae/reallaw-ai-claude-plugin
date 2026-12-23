@@ -10,7 +10,7 @@ Use aggregate data for statistics and decision text for individual findings. Ans
 ## Identify the request
 
 - For a user-provided set, analyze only the supplied decisions. If asked how many of those decisions were acquittals, count the verified findings in that set and report any unreadable or ambiguous decisions. Do not call `get_case_law_statistics` for that count or send the documents to a tool.
-- For counts, trends, distributions, acquittal rates or mean durations across indexed decisions, call `get_case_law_statistics` directly when its filters cover the requested scope. Skip access checks, search, filter discovery and document reads for the calculation. If the user requests a comparison with their documents, report the two samples separately. Look up individual examples only when requested.
+- For counts, trends, distributions, acquittal rates or mean durations across extracted decisions with nonempty text, call `get_case_law_statistics` directly when its filters cover the requested scope. Skip access checks, search, filter discovery and document reads for the calculation. If the user requests a comparison with their documents, report the two samples separately. Look up individual examples only when requested.
 - For a judgment supplied by the user, read it directly and identify it as user-provided. Look it up only if the user asks to locate or verify it. If the user also requests related decisions, search for those separately. Identify any missing pages, reasons or order.
 - For research on individual judgments, use `list_case_law_filters`, then `search_case_law`. Read selected judgments with `get_case_law_document`. Keep judgment searches within the realLaw AI index. Do not fill gaps from the web or memory. Send only public identifiers, legal terms and filters. Omit party names, confidential facts and file contents.
 - If a search requires sign-in, ask the user to connect realLaw AI. If the tools are unavailable, explain that the search could not run and offer to read a supplied decision.
@@ -34,7 +34,7 @@ Choose one metric per call. Use the tool schema for the supported codes and thei
 - For `acquittal_rate`, the server selects `CRIMINAL` and `FIRST_INSTANCE`. Never filter or group this rate by `verdict`, `outcome` or `appealOutcome`. Report `acquitted` out of `classified` (acquitted plus convicted), `percentage`, `unknown` and `classificationCoverage`. Check the count before interpreting a rounded 0%.
 - For `average_duration`, give `averageDays`, `withDuration` and `missingDuration`. Zero days count. Dubai Courts reports duration directly. ADJD uses the days from registration to judgment. The current MOJ parser supplies no duration. Explain these differences when comparing sources.
 - Give the filters, `total` and overall figures from the top level. Never average group rates or means. A `null` rate or mean is unavailable. Explain `reason` as no matching decisions (`NO_MATCHING_DECISIONS`), no classified verdicts (`NO_CLASSIFIED_VERDICTS`) or no known durations (`NO_KNOWN_DURATION`).
-- State that `geographicCoverage` is `PARTIAL`. Results cover published decisions in the index. Several documents may concern the same case or person. Do not generalize to all UAE courts. Aggregate responses contain no individual source links. If the metric, requested scope or tool is unavailable, explain the gap. Never estimate totals from search hits, filter counts or a sample of texts.
+- State that `geographicCoverage` is `PARTIAL`. Statistics count published decisions with extracted text. Totals can differ from search results. Several documents may concern the same case or person. Do not generalize to all UAE courts. Aggregate responses contain no individual source links. If the metric, requested scope or tool is unavailable, explain the gap. Never estimate totals from search hits, filter counts or a sample of texts.
 
 ## Choose sources and filters for judgment searches
 
@@ -108,7 +108,9 @@ Do not check access before routine searches or reads. Do not mention usage or re
 
 Only the first successful read of each judgment `id` counts toward the monthly limit shared with legislation. Three distinct records in one court case count separately. Statistics, searches, filters, further fragments and rereads within the same period do not count. A continuation in a new period can count again.
 
-On `document_limit_reached`, report `resetsAt`. Statistics, searches, filters and records or legislation editions already counted this period remain available. For a later retry, a question about access, limits or the account plan, or a reported account change, call `get_access_status` once. Resume pending work on `accessAllowed=true`. On `accessAllowed=false`, report `documents.resetsAt`. Report `planName` only for plan questions and the remaining percentage only when asked about usage or limits. Never poll.
+On `document_limit_reached` or `accessAllowed=false`, report the reset date and explain what remains available. Use `resetsAt` from a read error or `documents.resetsAt` from the access check. Include the plan overview link if returned. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
+
+For a later retry, a question about access, limits or the account plan, or a reported account change, call `get_access_status` once. Resume pending work on `accessAllowed=true`. Report `planName` only for plan questions and the remaining percentage only when asked about usage or limits. Never poll.
 
 ## Report findings for individual judgments
 
@@ -125,6 +127,10 @@ When the user describes a dispute, compare the facts that mattered to the court 
 
 ## Check legislation in mixed requests
 
-Attribute a court's interpretation to the decision. If the user also asks what the law requires, or an independent legal conclusion depends on it, follow `uae-legislation-research`. Resolve a citation with `find_law_document_by_reference` or use the topic workflow for an unnamed law. Check the edition applicable to the relevant events. If the user asks about current law too, check it separately.
+Attribute the court's interpretation to the decision. If the user asks what the law requires or a conclusion depends on it, follow `uae-legislation-research`. For an unnamed law, search by topic. For a citation, pass only the act's English title or citation to `find_law_document_by_reference`. Verify article and paragraph numbers in the full text.
 
-Read each selected edition with `get_law_document` using its `documentRef` until `hasMore=false`. Cite the law's `sourceUrl` separately from the judgment's `source_url`. If independent verification fails, report what the court said and identify the unverified point.
+1. For `find_law_document_by_reference`, check each result, including a single `document`, against the act's subject, issuer, type, number, year and relevant date. If nothing fits and the result count reached a limit below 10, retry once with `limit=10`. If a match fits, skip the topic search.
+2. On `notFound=true` or no matching edition, use the title or subject from the request, judgment or another edition of the same act. If unknown, ask before searching. Call `search_legislation_keywords` without `country`, then `search_legislation` for the original country.
+3. For laws, set `contentTypes=["laws_and_regulations"]` on `search_legislation`. For future laws use `will_come_into_force`. Otherwise try `statuses=["in_force","not_in_force"]`. If no edition fits, repeat without `statuses` to include published and pending records. Keep the requested date as a requirement.
+
+For every search path, verify the act and edition applicable to the events. Check current law separately when requested. Read each selected edition with `get_law_document` using its `documentRef` until `hasMore=false`. On a law read error `not_found`, check the original `documentRef` and `country` and retry once. Cite the law's `sourceUrl` separately from the judgment's `source_url`. If independent verification fails, report what the court said and identify the unverified point.

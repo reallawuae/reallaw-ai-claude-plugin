@@ -7,7 +7,7 @@ description: Use when researching legislation, compliance, tax, legal updates or
 
 Use published realLaw AI documents as evidence and answer in the user's language. The default country is the UAE.
 
-For UAE judgments follow `dubai-courts-case-law`. For a user-provided set, analyze and count the supplied judgments directly. For decision counts, outcome distributions, acquittal rates and average durations across indexed decisions, call `get_case_law_statistics` directly when the requested filters are supported. Report partial coverage of published decisions. Aggregates require no document reads.
+For UAE judgments follow `dubai-courts-case-law`. For a user-provided set, analyze and count the supplied judgments directly. For decision counts, outcome distributions, acquittal rates and average durations across extracted decisions with nonempty text, call `get_case_law_statistics` directly when the requested filters are supported. Report partial coverage of published decisions. Aggregates require no document reads.
 
 For a requested search or verification of individual judgments, use `list_case_law_filters` then `search_case_law`. Read selected judgments with `get_case_law_document` using each result's `id` as `caseId` until `document.hasMore=false`. In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and a judgment with its own `source_url` when present.
 
@@ -31,23 +31,23 @@ For a requested search or verification of individual judgments, use `list_case_l
 - Complete retrieval may be skipped only for compact `recentDigests` coverage lists or when the user explicitly requests metadata-only output limited to `title`, `sourceRef`, `releaseDate`, and `sourceUrl`. For metadata-only requests return only the requested fields. `createdAt` is not part of this exception.
 - Snippets and compact matches are discovery-only. Use them to identify, rank, or discard candidates, not for content or direct relevance claims.
 - Do not infer missing metadata, legal effect or identity. If complete evidence is unavailable, identify the unverified claim and do not substitute model memory or the public web. Use web sources for legislation only if separately requested and identify them separately.
-- Cite each conclusion/document with a clickable Markdown link to its returned `sourceUrl`, including metadata-only lists. Never invent URLs.
+- Cite each conclusion with a clickable Markdown link to the returned `sourceUrl`. In a metadata-only list, link a requested value such as `releaseDate` to `sourceUrl` without adding fields. Never invent URLs.
 - Read only the documents needed. Do not check access before routine searches or reads. Do not mention usage, remaining access or reset dates after successful research unless the user asks.
-- If the document limit is reached, relay it with the reset date. Until then, finish or reread only editions and judgment records already counted this period. Searches, filters, reference lookups, digest listings and judgment statistics remain available.
 
 ## Check access
 
 - Only the first successful read of each legislation edition or judgment ID counts toward the shared monthly limit. Different judgment IDs in one case count separately. Searches, filters, reference lookups, digest listings, judgment statistics and additional reads of the same record within the period do not count. A continuation in a new period can count again.
 - For a realLaw AI plan, access or limit question, reported changes to the linked realLaw AI account (payments, renewals, plan changes or account switches), or a retry after a limit error, call `get_access_status` once. A repeated original request counts as a retry. Do not poll or reuse an earlier denial.
 - Report the exact `planName` only for plan questions, even if the limit has been reached. Never infer it from usage.
-- For access-only questions, say whether new documents can be opened. Only if the user asks about limits or usage, report `documents.remainingPercent` and `documents.resetsAt`. If both are null, there is no document limit.
+- For access-only questions, say whether new documents can be opened. Report `documents.remainingPercent` only when asked about limits or usage. In that case, include `documents.resetsAt` too. If both are null, there is no document limit.
 - On `accessAllowed=true`, resume the original request if still pending. A successful retry does not require a usage report.
-- On `accessAllowed=false`, apply the limit rule above. Use `documents.resetsAt` from the access check or `resetsAt` from a `get_law_document` or `get_case_law_document` limit error. On technical error, access is unverified, not denied.
+- On `document_limit_reached` or `accessAllowed=false`, report the reset date and explain what remains available. Use `resetsAt` from a read error or `documents.resetsAt` from the access check. Include the plan overview link if returned. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
+- On technical error, access is unverified, not denied.
 - Website sign-in does not switch the OAuth-linked account. An access check cannot confirm a payment or change a subscription.
 
 ## Route the request
 
-- For a law title, law number and year, issue number or citation, use `find_law_document_by_reference`.
+- For a law title, number and year, gazette issue or citation, follow **Resolve a law citation**.
 - For legal updates, news or digests, use `get_legislation_news_digests`.
 - For legislation topics and factual questions without a citation, use `search_legislation_keywords` then `search_legislation`.
 - Resolve country and filter keys with `list_legislation_filters`. Read selected documents fully with `get_law_document`.
@@ -87,7 +87,12 @@ For a requested search or verification of individual judgments, use `list_case_l
 
 ## Resolve a law citation
 
-The reference lookup returns identity metadata. For both `document` and `candidates`, verify title, number, and year against the request. One returned candidate does not prove uniqueness because `limit` may hide alternatives. If multiple editions fit, compare the effective dates. Clarify any remaining ambiguity. If `notFound=true`, report the unresolved citation. Read selected matches fully unless the four-field metadata exception applies.
+1. Pass the English title or citation to `find_law_document_by_reference`. Include the issuer and act type when known. Keep article and paragraph numbers out of `reference`. Check those provisions in the full text. For a gazette, pass only the publication name and issue number. Ask for the publication name if missing.
+2. For both `document` and `candidates`, verify title, number, and year against the request. One returned candidate does not prove uniqueness because `limit` may hide alternatives. Match the subject, issuer and type. For laws, check effective dates even for a single match. For gazettes, check any requested year against `metadata.releaseDate` or the issue text. If nothing fits and the result count reached a limit below 10, retry once with `limit=10`. If a match fits, go to step 6.
+3. On `notFound=true` or no matching edition, use the title or subject from the request, judgment or another edition of the same act. If unknown, ask before searching. Call `search_legislation_keywords` without `country`, then `search_legislation` for the original country. For a labour dispute citing `33/2021`, a possible topic is `employment relationships`.
+4. For laws and regulations set `contentTypes=["laws_and_regulations"]` on `search_legislation`. For future laws use `will_come_into_force`. Otherwise try `statuses=["in_force","not_in_force"]`. If no edition fits, repeat without `statuses` to include published and pending records. Keep the requested date as a requirement.
+5. For gazettes and guides, omit `contentTypes` and `statuses` on `search_legislation`. Verify the publication title and issue or version number.
+6. Apply the same identity and date checks to any topic results. Never substitute a guide, amendment or judgment that merely cites an act. Clarify remaining ambiguity. Read selected matches fully unless the metadata exception applies. If unresolved, say what you could not verify. An empty search is inconclusive.
 
 ## Read document text
 
@@ -95,7 +100,7 @@ The reference lookup returns identity metadata. For both `document` and `candida
 2. While `hasMore: true`, pass `nextCursor` unchanged as `cursor` with the same `documentRef`, `country` and `maxCharacters`.
 3. Continue until `hasMore: false` even if the first fragment contains the requested provision.
 4. Do not use or present any document-based content claim before `hasMore: false`.
-5. On `invalid_cursor`, restart that document with no `cursor`. On `not_found`, or when client limits prevent completion, state that the full document was not retrieved and omit all content claims based on its partial fragments.
+5. On `invalid_cursor`, restart that document with no `cursor`. On `not_found`, check the original `documentRef` and `country` and retry once with those values. If retrieval still fails or client limits prevent completion, disclose the gap and omit all content claims based on its partial fragments.
 6. Keep cursors internal.
 
 ## Recover from weak results
