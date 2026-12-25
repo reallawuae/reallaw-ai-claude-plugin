@@ -7,6 +7,20 @@ description: Use when finding, verifying, comparing or explaining UAE court judg
 
 Use aggregate data for statistics and decision text for individual findings. Answer in the user's language and preserve published case numbers, dates and citations.
 
+## When the document limit is reached
+
+This section overrides every other step. It applies when any tool returns `document_limit_reached` or `get_access_status` returns `accessAllowed=false`. After `accessAllowed=false` still try to read the documents the question needs: those already counted this period open. Stop on `document_limit_reached`.
+
+1. Stop the research for this request. Do not fill the gap from general knowledge, snippets or a web search.
+2. If documents already read in full answer the whole question, answer from them and add the notice. If the user also asked for judgment statistics or a list of news or digests, first give the returned figures or the titles, dates and links, then use the notice to explain what could not be opened. Otherwise reply only with the notice.
+3. Write the notice in the user's language with the reset date and the link from the tool response. Keep the link in bold on its own line. If a judgment was not found in realLaw AI, say so first.
+
+> The monthly realLaw AI document limit is reached. The limit depends on the realLaw AI plan. New documents open again on [reset date].
+>
+> **[Plan overview link from the tool response]**
+
+Answer from general knowledge or search the web only if the user asks for it, and label that answer as not verified in realLaw AI. Searches, statistics and documents already counted this period still work.
+
 ## Identify the request
 
 - For a user-provided set, analyze only the supplied decisions. If asked how many of those decisions were acquittals, count the verified findings in that set and report any unreadable or ambiguous decisions. Do not call `get_case_law_statistics` for that count or send the documents to a tool.
@@ -121,7 +135,7 @@ Do not check access before routine searches or reads. Do not mention usage or re
 
 Only the first successful read of each judgment `id` counts toward the monthly limit shared with legislation. Three distinct records in one court case count separately. Statistics, searches, filters, further fragments and rereads within the same period do not count. A continuation in a new period can count again.
 
-On `document_limit_reached` or `accessAllowed=false`, report the reset date and explain what remains available. Use `resetsAt` from a read error or `documents.resetsAt` from the access check. Include the plan overview link if returned. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
+On `document_limit_reached` or `accessAllowed=false`, follow **When the document limit is reached**. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
 
 For a later retry, a question about access, limits or the account plan, or a reported account change, call `get_access_status` once. Resume pending work on `accessAllowed=true`. Report `planName` only for plan questions and the remaining percentage only when asked about usage or limits. Never poll.
 
