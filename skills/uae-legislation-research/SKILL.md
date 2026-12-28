@@ -13,6 +13,20 @@ For a requested search or verification of individual judgments, use `list_case_l
 
 In mixed requests, distinguish what the court decided from what the legislation requires. Verify the law independently for the relevant date. Cite a law with `sourceUrl` and an indexed judgment with its own `source_url` when present.
 
+## When the document limit is reached
+
+This section overrides every other step. It applies when any tool returns `document_limit_reached` or `get_access_status` returns `accessAllowed=false`. After `accessAllowed=false` still try to read the documents the question needs: those already counted this period open. Stop on `document_limit_reached`.
+
+1. Stop the research for this request. Do not fill the gap from general knowledge, snippets or a web search.
+2. If documents already read in full answer the whole question, answer from them and add the notice. If the user also asked for judgment statistics or a list of news or digests, first give the returned figures or the titles, dates and links, then use the notice to explain what could not be opened. Otherwise reply only with the notice.
+3. Write the notice in the user's language with the reset date and the link from the tool response. Keep the link in bold on its own line. If a judgment was not found in realLaw AI, say so first.
+
+> The monthly realLaw AI document limit is reached. The limit depends on the realLaw AI plan. New documents open again on [reset date].
+>
+> **[Plan overview link from the tool response]**
+
+Answer from general knowledge or search the web only if the user asks for it, and label that answer as not verified in realLaw AI. Searches, statistics and documents already counted this period still work.
+
 ## Choose the country
 
 - Omit `country` for the UAE. A null value also defaults to the UAE regardless of website settings. Never infer a country from the user's language.
@@ -43,7 +57,7 @@ In mixed requests, distinguish what the court decided from what the legislation 
 - Report the exact `planName` only for plan questions, even if the limit has been reached. Never infer it from usage.
 - For access-only questions, say whether new documents can be opened. Report `documents.remainingPercent` only when asked about limits or usage. In that case, include `documents.resetsAt` too. If both are null, there is no document limit.
 - On `accessAllowed=true`, resume the original request if still pending. A successful retry does not require a usage report.
-- On `document_limit_reached` or `accessAllowed=false`, report the reset date and explain what remains available. Use `resetsAt` from a read error or `documents.resetsAt` from the access check. Include the plan overview link if returned. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
+- On `document_limit_reached` or `accessAllowed=false`, follow **When the document limit is reached**. Searches, filters, reference lookups, digest listings and judgment statistics remain available. Until the reset, only finish or reread editions and judgment records already counted this period.
 - On technical error, access is unverified, not denied.
 - Website sign-in does not switch the OAuth-linked account. An access check cannot confirm a payment or change a subscription.
 
